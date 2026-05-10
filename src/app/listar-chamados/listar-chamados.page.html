@@ -1,0 +1,79 @@
+<ion-header class="glass-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="" icon="chevron-back-outline" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="title-gradient">Tickets</span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Mensagem quando não há chamados -->
+  <div *ngIf="chamados.length === 0" class="empty-state-glass">
+    <div class="empty-icon-ring">
+      <ion-icon name="layers-outline"></ion-icon>
+    </div>
+    <h3>Lista Vazia</h3>
+    <p>Nenhum chamado ativo no momento.</p>
+    <ion-button class="neon-outline-btn" routerLink="/cadastro-chamadas">
+      Novo Registro
+    </ion-button>
+  </div>
+
+  <!-- Lista de chamados -->
+  <div class="tickets-container" *ngIf="chamados.length > 0">
+    <ion-item-sliding *ngFor="let chamado of chamados" class="glass-slider">
+      
+      <ion-item (click)="verDetalhes(chamado)" lines="none" class="glass-ticket-item">
+        <div class="ticket-status-bar" [ngClass]="getCorStatus(chamado.status)"></div>
+        <div class="ticket-content">
+          <div class="ticket-header">
+            <h3 class="ticket-title">{{ chamado.titulo }}</h3>
+            <span class="ticket-id">#{{ chamado.id }}</span>
+          </div>
+          
+          <div class="ticket-meta">
+            <div class="meta-item">
+              <ion-icon name="person-outline" class="text-cyan"></ion-icon>
+              <span>{{ chamado.solicitante }}</span>
+            </div>
+            <div class="meta-item">
+              <ion-icon name="construct-outline" class="text-blue"></ion-icon>
+              <span>{{ chamado.tecnico }}</span>
+            </div>
+          </div>
+
+          <div class="ticket-footer">
+            <div class="badges">
+              <div class="neon-badge priority" [ngClass]="getCorPrioridade(chamado.prioridade)">
+                {{ chamado.prioridade }}
+              </div>
+              <div class="neon-badge status" [ngClass]="getCorStatus(chamado.status)">
+                {{ chamado.status }}
+              </div>
+            </div>
+            <span class="ticket-date">{{ chamado.dataAbertura }}</span>
+          </div>
+        </div>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option class="delete-option" (click)="excluir(chamado)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+      
+    </ion-item-sliding>
+  </div>
+
+  <!-- FAB para adicionar novo chamado -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/cadastro-chamadas" class="neon-fab">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

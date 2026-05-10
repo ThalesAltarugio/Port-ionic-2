@@ -1,0 +1,167 @@
+/* Resumo de Chamados — Minimalista */
+
+.glass-header {
+  ion-toolbar {
+    --background: #1c1c22;
+    --border-width: 0;
+  }
+
+  .title-gradient {
+    font-weight: 700;
+    font-size: 17px;
+    color: #e8e8ec;
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: #e8e8ec;
+  }
+}
+
+.hero-stats {
+  padding: 24px;
+  margin-bottom: 24px;
+  background: #1c1c22;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+
+  &::before { content: none; }
+
+  .total-geral {
+    .stat-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #252530;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: none;
+
+      .total-numero {
+        font-size: 40px;
+        font-weight: 700;
+        color: #e8e8ec;
+        text-shadow: none;
+      }
+    }
+
+    .total-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #666680;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  color: #888899;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  ion-icon {
+    font-size: 16px;
+    margin-right: 8px;
+  }
+}
+
+.mb-4 {
+  margin-bottom: 24px;
+}
+
+.bionic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-box {
+  padding: 18px 14px;
+  text-align: center;
+  border-top: 2px solid transparent;
+  transition: opacity 0.15s;
+  background: #1c1c22;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+
+  &:active {
+    opacity: 0.75;
+    transform: none;
+  }
+
+  .box-numero {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .box-label {
+    font-size: 11px;
+    color: #666680;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0.3px;
+  }
+}
+
+/* Status sem neon glow */
+.status-aberto {
+  border-top: 2px solid #4A6FA5 !important;
+  .box-numero { color: #4A6FA5; text-shadow: none; }
+}
+.status-atendimento {
+  border-top: 2px solid #c49a2a !important;
+  .box-numero { color: #c49a2a; text-shadow: none; }
+}
+.status-concluido {
+  border-top: 2px solid #4aaa74 !important;
+  .box-numero { color: #4aaa74; text-shadow: none; }
+}
+.status-cancelado {
+  border-top: 2px solid #c0392b !important;
+  .box-numero { color: #c0392b; text-shadow: none; }
+}
+
+/* Prioridades */
+.prio-baixa {
+  border-top: 2px solid #4aaa74 !important;
+  .box-numero { color: #4aaa74; }
+}
+.prio-media {
+  border-top: 2px solid #c49a2a !important;
+  .box-numero { color: #c49a2a; }
+}
+.prio-alta {
+  border-top: 2px solid #c0742b !important;
+  .box-numero { color: #c0742b; }
+}
+.prio-urgente {
+  border-top: 2px solid #c0392b !important;
+  .box-numero { color: #c0392b; text-shadow: none; }
+}
+
+/* Técnicos */
+.tecnico-total {
+  border-top: 2px solid #7a77ab !important;
+  .box-numero { color: #7a77ab; text-shadow: none; }
+}
+.tecnico-ativo {
+  border-top: 2px solid #4A6FA5 !important;
+  .box-numero { color: #4A6FA5; text-shadow: none; }
+}
+
+.text-cyan   { color: #4A6FA5; }
+.text-red    { color: #c0392b; }
+.text-purple { color: #7a77ab; }

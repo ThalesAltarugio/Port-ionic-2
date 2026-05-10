@@ -1,0 +1,91 @@
+<ion-header class="glass-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="" icon="chevron-back-outline" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="title-gradient">Resumo Geral</span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Card de total geral -->
+  <div class="glass-card hero-stats">
+    <div class="total-geral">
+      <div class="stat-circle">
+        <span class="total-numero">{{ totalChamados }}</span>
+      </div>
+      <span class="total-label">Tickets Totais</span>
+    </div>
+  </div>
+
+  <!-- Seção: Por Status -->
+  <h4 class="section-title">
+    <ion-icon name="flag-outline" class="text-cyan"></ion-icon>
+    <span>Métricas por Status</span>
+  </h4>
+
+  <div class="bionic-grid mb-4">
+    <div class="glass-card stat-box status-aberto">
+      <span class="box-numero">{{ totalAbertos }}</span>
+      <span class="box-label">Abertos</span>
+    </div>
+    <div class="glass-card stat-box status-atendimento">
+      <span class="box-numero">{{ totalEmAtendimento }}</span>
+      <span class="box-label">Atendimento</span>
+    </div>
+    <div class="glass-card stat-box status-concluido">
+      <span class="box-numero">{{ totalConcluidos }}</span>
+      <span class="box-label">Concluídos</span>
+    </div>
+    <div class="glass-card stat-box status-cancelado">
+      <span class="box-numero">{{ totalCancelados }}</span>
+      <span class="box-label">Cancelados</span>
+    </div>
+  </div>
+
+  <!-- Seção: Por Prioridade -->
+  <h4 class="section-title">
+    <ion-icon name="alert-circle-outline" class="text-red"></ion-icon>
+    <span>Níveis de Prioridade</span>
+  </h4>
+
+  <div class="bionic-grid mb-4">
+    <div class="glass-card stat-box prio-baixa">
+      <span class="box-numero">{{ totalBaixa }}</span>
+      <span class="box-label">Baixa</span>
+    </div>
+    <div class="glass-card stat-box prio-media">
+      <span class="box-numero">{{ totalMedia }}</span>
+      <span class="box-label">Média</span>
+    </div>
+    <div class="glass-card stat-box prio-alta">
+      <span class="box-numero">{{ totalAlta }}</span>
+      <span class="box-label">Alta</span>
+    </div>
+    <div class="glass-card stat-box prio-urgente">
+      <span class="box-numero">{{ totalUrgente }}</span>
+      <span class="box-label">Urgente</span>
+    </div>
+  </div>
+
+  <!-- Seção: Técnicos -->
+  <h4 class="section-title">
+    <ion-icon name="people-outline" class="text-purple"></ion-icon>
+    <span>Equipe Técnica</span>
+  </h4>
+
+  <div class="bionic-grid">
+    <div class="glass-card stat-box tecnico-total">
+      <span class="box-numero">{{ totalTecnicos }}</span>
+      <span class="box-label">Total Integrantes</span>
+    </div>
+    <div class="glass-card stat-box tecnico-ativo">
+      <span class="box-numero">{{ totalTecnicosAtivos }}</span>
+      <span class="box-label">Técnicos Ativos</span>
+    </div>
+  </div>
+
+</ion-content>

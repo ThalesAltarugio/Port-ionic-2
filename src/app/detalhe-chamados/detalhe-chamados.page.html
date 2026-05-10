@@ -1,0 +1,85 @@
+<ion-header class="glass-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/listar-chamados" text="" icon="chevron-back-outline" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="title-gradient">Visualizar Ticket</span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding" *ngIf="chamado">
+
+  <div class="glass-card detail-hero">
+    <div class="hero-badges">
+      <div class="neon-badge priority" [ngClass]="getCorPrioridade(chamado.prioridade)">
+        {{ chamado.prioridade }}
+      </div>
+      <div class="neon-badge status" [ngClass]="getCorStatus(chamado.status)">
+        {{ chamado.status }}
+      </div>
+    </div>
+    
+    <h2 class="detail-title">{{ chamado.titulo }}</h2>
+    <span class="detail-id">Ticket #{{ chamado.id }}</span>
+  </div>
+
+  <div class="glass-card info-card">
+    <h3 class="card-title"><ion-icon name="information-circle-outline"></ion-icon> Dados Gerais</h3>
+    
+    <div class="info-row">
+      <div class="info-icon text-cyan"><ion-icon name="person-outline"></ion-icon></div>
+      <div class="info-text">
+        <span class="label">Solicitante</span>
+        <span class="value">{{ chamado.solicitante }}</span>
+      </div>
+    </div>
+
+    <div class="info-row" *ngIf="chamado.setor">
+      <div class="info-icon text-purple"><ion-icon name="business-outline"></ion-icon></div>
+      <div class="info-text">
+        <span class="label">Setor</span>
+        <span class="value">{{ chamado.setor }}</span>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-icon text-green"><ion-icon name="calendar-outline"></ion-icon></div>
+      <div class="info-text">
+        <span class="label">Abertura</span>
+        <span class="value">{{ chamado.dataAbertura }}</span>
+      </div>
+    </div>
+
+    <div class="info-row">
+      <div class="info-icon text-blue"><ion-icon name="construct-outline"></ion-icon></div>
+      <div class="info-text">
+        <span class="label">Responsável</span>
+        <span class="value">{{ chamado.tecnico }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-card description-card">
+    <h3 class="card-title"><ion-icon name="document-text-outline"></ion-icon> Descrição</h3>
+    <div class="text-box">
+      {{ chamado.descricao }}
+    </div>
+  </div>
+
+  <div class="glass-card observation-card" *ngIf="chamado.observacao">
+    <h3 class="card-title"><ion-icon name="chatbubble-ellipses-outline"></ion-icon> Observação do Atendimento</h3>
+    <div class="text-box highlight">
+      {{ chamado.observacao }}
+    </div>
+  </div>
+
+  <div class="action-container">
+    <ion-button expand="block" (click)="atualizarStatus()" class="neon-btn update-btn">
+      <ion-icon name="create-outline" slot="start"></ion-icon>
+      Alterar Status
+    </ion-button>
+  </div>
+
+</ion-content>

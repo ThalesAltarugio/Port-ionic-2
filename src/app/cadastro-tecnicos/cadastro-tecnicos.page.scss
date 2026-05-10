@@ -1,0 +1,101 @@
+/* Cadastro Técnicos — Minimalista */
+
+.glass-header {
+  ion-toolbar {
+    --background: #1c1c22;
+    --border-width: 0;
+  }
+
+  .title-gradient {
+    font-weight: 700;
+    font-size: 17px;
+    color: #e8e8ec;
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: #e8e8ec;
+  }
+}
+
+.header-icon-container {
+  text-align: center;
+  margin-bottom: 20px;
+  margin-top: 8px;
+
+  .icon-ring {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    background: #252530;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: none;
+
+    ion-icon {
+      font-size: 28px;
+      color: #c49a2a;
+    }
+  }
+
+  h2 {
+    color: #e8e8ec;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0;
+  }
+}
+
+.form-wrapper {
+  padding: 20px 16px;
+
+  .neon-label {
+    color: #888899 !important;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  ion-icon {
+    font-size: 18px;
+    margin-right: 10px;
+  }
+
+  .text-cyan {
+    color: #4A6FA5;
+  }
+
+  .text-purple {
+    color: #7a77ab;
+  }
+
+  .text-green {
+    color: #4aaa74;
+  }
+
+  .text-yellow {
+    color: #c49a2a;
+  }
+}
+
+.neon-btn {
+  --border-radius: 10px;
+  --color: #fff;
+  font-weight: 600;
+  height: 50px;
+  letter-spacing: 0;
+  margin-top: 20px;
+  transition: opacity 0.2s;
+
+  &.yellow-btn {
+    --background: #b38a20;
+    --box-shadow: 0 4px 12px rgba(179, 138, 32, 0.35);
+    --color: #fff;
+  }
+
+  &:active {
+    opacity: 0.85;
+    transform: none;
+    filter: none;
+  }
+}

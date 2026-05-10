@@ -1,0 +1,205 @@
+/* Lista Técnicos — Minimalista */
+
+.glass-header {
+  ion-toolbar {
+    --background: #1c1c22;
+    --border-width: 0;
+  }
+
+  .title-gradient {
+    font-weight: 700;
+    font-size: 17px;
+    color: #e8e8ec;
+    background: none;
+    -webkit-background-clip: unset;
+    -webkit-text-fill-color: #e8e8ec;
+  }
+}
+
+.empty-state-glass {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 70vh;
+  text-align: center;
+
+  .empty-icon-ring {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #252530;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    box-shadow: none;
+
+    ion-icon {
+      font-size: 40px;
+      color: #666680;
+    }
+  }
+
+  h3 {
+    color: #e8e8ec;
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+
+  p {
+    color: #666680;
+    font-size: 14px;
+    margin: 0 0 24px;
+  }
+}
+
+.neon-outline-btn {
+  --background: transparent;
+  --border-radius: 10px;
+  font-weight: 600;
+  height: 44px;
+  padding: 0 20px;
+
+  &.purple-outline {
+    --border-color: #4A6FA5;
+    --border-width: 1px;
+    --border-style: solid;
+    --color: #4A6FA5;
+  }
+}
+
+.list-container {
+  padding-bottom: 80px;
+}
+
+.glass-slider {
+  background: transparent;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+
+.glass-list-item {
+  --background: #1c1c22;
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  display: flex;
+  align-items: stretch;
+
+  .status-indicator {
+    width: 4px;
+    flex-shrink: 0;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+
+    &.active   { background: #4aaa74; box-shadow: none; }
+    &.inactive { background: #444456; }
+  }
+
+  .avatar-glass {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: #252530;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 14px 0 14px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+
+    ion-icon {
+      font-size: 22px;
+      color: #4A6FA5;
+    }
+
+    &.inactive {
+      background: #1e1e28;
+      border-color: rgba(255, 255, 255, 0.04);
+      ion-icon { color: #444456; }
+    }
+  }
+
+  .item-content {
+    padding: 14px;
+    flex: 1;
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+
+      h3 {
+        color: #e8e8ec;
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0;
+      }
+    }
+
+    p {
+      margin: 0 0 3px;
+      font-size: 12px;
+      color: #888899;
+      display: flex;
+      align-items: center;
+
+      ion-icon {
+        margin-right: 6px;
+        font-size: 14px;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .neon-badge {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: none;
+    padding: 3px 9px;
+    border-radius: 6px;
+    letter-spacing: 0;
+
+    &.success { color: #4aaa74; background: rgba(74, 170, 116, 0.12); border: 1px solid rgba(74, 170, 116, 0.25); }
+    &.medium  { color: #666680; background: rgba(102, 102, 128, 0.1);  border: 1px solid rgba(102, 102, 128, 0.2);  }
+  }
+}
+
+.delete-option {
+  --background: #c0392b;
+  margin: 0;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+
+  ion-icon {
+    font-size: 22px;
+    color: #fff;
+  }
+}
+
+.neon-fab {
+  &.purple-fab {
+    --background: #4A6FA5;
+    --box-shadow: 0 4px 14px rgba(74, 111, 165, 0.4);
+  }
+
+  margin-bottom: 20px;
+  margin-right: 10px;
+
+  ion-icon {
+    font-size: 26px;
+    color: #fff;
+  }
+}
+
+.text-purple { color: #7a77ab; }
+.text-cyan   { color: #4A6FA5; }

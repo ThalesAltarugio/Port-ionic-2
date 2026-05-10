@@ -1,0 +1,36 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="login-wrapper">
+
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="logo-container">
+        <ion-icon name="headset-outline" class="hero-icon"></ion-icon>
+      </div>
+      <h1 class="hero-title">Helper<span class="highlight">IO</span></h1>
+      <p class="hero-subtitle">Sistema de Gestão de Chamados</p>
+    </div>
+
+    <!-- Form -->
+    <div class="login-card">
+      <ion-item lines="none" class="glass-input">
+        <ion-icon name="person-outline" slot="start"></ion-icon>
+        <ion-input [(ngModel)]="usuario" placeholder="Usuário"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="glass-input">
+        <ion-icon name="lock-closed-outline" slot="start"></ion-icon>
+        <ion-input [(ngModel)]="senha" type="password" placeholder="Senha"></ion-input>
+      </ion-item>
+
+      <div class="forgot-pass">
+        <span>Recuperar acesso</span>
+      </div>
+
+      <ion-button expand="block" class="neon-btn" (click)="login()">
+        Entrar
+        <ion-icon name="arrow-forward-outline" slot="end"></ion-icon>
+      </ion-button>
+    </div>
+
+  </div>
+</ion-content>

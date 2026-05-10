@@ -1,0 +1,66 @@
+<ion-header class="glass-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="" icon="chevron-back-outline" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="title-gradient">Equipe Técnica</span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Mensagem quando não há técnicos -->
+  <div *ngIf="tecnicos.length === 0" class="empty-state-glass">
+    <div class="empty-icon-ring purple">
+      <ion-icon name="people-circle-outline"></ion-icon>
+    </div>
+    <h3>Nenhum Técnico</h3>
+    <p>Cadastre técnicos para atribuí-los aos chamados.</p>
+    <ion-button class="neon-outline-btn purple-outline" routerLink="/cadastro-tecnicos">
+      Adicionar Integrante
+    </ion-button>
+  </div>
+
+  <!-- Lista de técnicos -->
+  <div class="list-container" *ngIf="tecnicos.length > 0">
+    <ion-item-sliding *ngFor="let tecnico of tecnicos" class="glass-slider">
+      
+      <ion-item lines="none" class="glass-list-item">
+        <div class="status-indicator" [ngClass]="{'active': tecnico.situacao === 'Ativo', 'inactive': tecnico.situacao !== 'Ativo'}"></div>
+        
+        <div class="avatar-glass" [ngClass]="{'inactive': tecnico.situacao !== 'Ativo'}">
+          <ion-icon name="person-outline"></ion-icon>
+        </div>
+
+        <div class="item-content">
+          <div class="item-header">
+            <h3>{{ tecnico.nome }}</h3>
+            <div class="neon-badge" [ngClass]="{'success': tecnico.situacao === 'Ativo', 'medium': tecnico.situacao !== 'Ativo'}">
+              {{ tecnico.situacao }}
+            </div>
+          </div>
+          
+          <p class="specialty"><ion-icon name="hardware-chip-outline" class="text-purple"></ion-icon> {{ tecnico.especialidade }}</p>
+          <p class="contact"><ion-icon name="call-outline" class="text-cyan"></ion-icon> {{ tecnico.contato }}</p>
+        </div>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option class="delete-option" (click)="excluir(tecnico)">
+          <ion-icon name="trash-outline"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+      
+    </ion-item-sliding>
+  </div>
+
+  <!-- FAB para adicionar novo técnico -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button routerLink="/cadastro-tecnicos" class="neon-fab purple-fab">
+      <ion-icon name="person-add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

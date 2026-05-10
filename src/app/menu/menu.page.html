@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar class="app-toolbar">
+    <ion-title>
+      <span class="app-name">Helper<span class="app-name-accent">IO</span></span>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="sair()" class="logout-btn" title="Sair">
+        <ion-icon name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- Stats Row -->
+  <div class="stats-row">
+    <div class="stat-chip">
+      <span class="stat-num text-cyan">{{ totalAbertos }}</span>
+      <span class="stat-lbl">Abertos</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-chip">
+      <span class="stat-num text-amber">{{ totalAtendimento }}</span>
+      <span class="stat-lbl">Andamento</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-chip">
+      <span class="stat-num text-green">{{ totalConcluidos }}</span>
+      <span class="stat-lbl">Concluídos</span>
+    </div>
+  </div>
+
+  <!-- Section label -->
+  <p class="section-label">MÓDULOS</p>
+
+  <!-- Vertical menu list -->
+  <ion-list class="menu-list" lines="none">
+    <ion-item
+      *ngFor="let item of menuItems"
+      (click)="navegarPara(item.rota)"
+      class="menu-item"
+      detail="true"
+    >
+      <div class="menu-icon-wrap" slot="start" [style.background]="item.cor + '18'" [style.color]="item.cor">
+        <ion-icon [name]="item.icone"></ion-icon>
+      </div>
+      <ion-label>
+        <h3>{{ item.titulo }}</h3>
+        <p>{{ item.descricao }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

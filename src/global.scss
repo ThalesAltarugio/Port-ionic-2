@@ -1,0 +1,123 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Estilos globais da aplicação — design minimalista
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ */
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import "@ionic/angular/css/palettes/dark.system.css";
+
+/* ─── Tipografia ─────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  font-family: 'Inter', 'Outfit', sans-serif !important;
+}
+
+/* ─── Base ───────────────────────────────────────────────── */
+body {
+  background: #141418;
+  overflow: hidden;
+}
+
+ion-app {
+  background: #141418;
+}
+
+ion-content {
+  --background: #141418;
+}
+
+/* ─── Header / Toolbar ───────────────────────────────────── */
+ion-header {
+  box-shadow: none;
+
+  ion-toolbar {
+    --background: #1c1c22;
+    --border-width: 0 0 1px 0;
+    --border-color: rgba(255, 255, 255, 0.06);
+    --color: #e8e8ec;
+  }
+}
+
+/* ─── Glass card → cartão minimalista ───────────────────── */
+.glass-card {
+  background: #1c1c22;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* ─── Glass input → input limpo ─────────────────────────── */
+.glass-input {
+  --background: #252530;
+  --border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  transition: border-color 0.2s ease;
+
+  &:focus-within {
+    border-color: #4A6FA5;
+    box-shadow: none;
+  }
+}
+
+/* ─── Header transparente → cor sólida ──────────────────── */
+.glass-header {
+  ion-toolbar {
+    --background: #1c1c22;
+    --border-width: 0 0 1px 0;
+    --border-color: rgba(255, 255, 255, 0.06);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .title-gradient {
+    font-weight: 700;
+    font-size: 17px;
+    color: #e8e8ec !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: #e8e8ec !important;
+  }
+
+  .logout-btn {
+    --color: #e05555;
+    margin-right: 6px;
+    font-size: 20px;
+  }
+}
+
+/* ─── Título de seção em formulários ─────────────────────── */
+.form-section-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #444456;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 16px 4px 10px;
+  padding: 0;
+}

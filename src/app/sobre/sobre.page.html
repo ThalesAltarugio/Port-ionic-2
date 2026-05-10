@@ -1,0 +1,57 @@
+<ion-header class="glass-header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu" text="" icon="chevron-back-outline" color="light"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      <span class="title-gradient">Sobre</span>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div class="about-hero glass-card">
+    <div class="logo-wrapper">
+      <ion-icon name="headset-outline"></ion-icon>
+    </div>
+    <h2>Helper<span class="highlight">IO</span></h2>
+    <p class="version">Build {{ appInfo.versao }}</p>
+  </div>
+
+  <div class="glass-card dev-card">
+    <h3 class="card-title"><ion-icon name="code-slash-outline" class="text-cyan"></ion-icon> Desenvolvimento</h3>
+
+    <div class="dev-item">
+      <span class="dev-label">Desenvolvedor</span>
+      <span class="dev-value">{{ appInfo.aluno }}</span>
+    </div>
+
+    <div class="dev-item">
+      <span class="dev-label">Módulo</span>
+      <span class="dev-value">{{ appInfo.disciplina }}</span>
+    </div>
+  </div>
+
+  <div class="glass-card obj-card">
+    <h3 class="card-title"><ion-icon name="rocket-outline" class="text-purple"></ion-icon> Objetivo</h3>
+    <p class="obj-text">{{ appInfo.objetivo }}</p>
+  </div>
+
+  <p class="tech-title">Tecnologias</p>
+  <div class="bionic-grid tech-grid">
+    <div class="tech-box glass-card" *ngFor="let tech of appInfo.tecnologias">
+      <ion-icon [name]="tech.icone"></ion-icon>
+      <span>{{ tech.nome }}</span>
+    </div>
+  </div>
+
+  <div class="system-alert glass-card">
+    <ion-icon name="information-circle-outline"></ion-icon>
+    <div class="alert-content">
+      <h4>Aviso</h4>
+      <p>Dados voláteis em memória. Os registros são descartados ao encerrar a sessão.</p>
+    </div>
+  </div>
+
+</ion-content>

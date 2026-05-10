@@ -1,0 +1,135 @@
+/* Menu Page — HelperIO */
+
+/* ── Toolbar ────────────────────────────────── */
+.app-toolbar {
+  --background: #1c1c22;
+  --border-width: 0 0 1px 0;
+  --border-color: rgba(255, 255, 255, 0.06);
+
+  .app-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: #e8e8ec;
+    letter-spacing: -0.3px;
+
+    .app-name-accent {
+      color: #4A6FA5;
+    }
+  }
+
+  .logout-btn {
+    --color: #e05555;
+    font-size: 22px;
+    margin-right: 4px;
+  }
+}
+
+/* ── Stats row ──────────────────────────────── */
+.stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: #1c1c22;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 16px 20px;
+
+  .stat-chip {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex: 1;
+
+    .stat-num {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: #666680;
+      font-weight: 500;
+    }
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .text-cyan  { color: #4A6FA5; }
+  .text-amber { color: #c49a2a; }
+  .text-green { color: #4aaa74; }
+}
+
+/* ── Section label ──────────────────────────── */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #444456;
+  letter-spacing: 1px;
+  padding: 20px 20px 8px;
+  margin: 0;
+}
+
+/* ── Menu list ──────────────────────────────── */
+.menu-list {
+  padding: 0 12px;
+  background: transparent;
+}
+
+.menu-item {
+  --background: #1c1c22;
+  --border-radius: 12px;
+  --padding-start: 14px;
+  --padding-end: 10px;
+  --inner-padding-end: 0;
+  --min-height: 64px;
+  --detail-icon-color: #444456;
+  --detail-icon-font-size: 16px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: opacity 0.15s;
+
+  &:active {
+    opacity: 0.7;
+  }
+
+  .menu-icon-wrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-right: 14px;
+    flex-shrink: 0;
+  }
+
+  ion-label {
+    h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #e8e8ec;
+      margin: 0 0 3px;
+    }
+
+    p {
+      font-size: 12px;
+      color: #666680;
+      margin: 0;
+    }
+  }
+}
+
+/* Legacy classes referenced from outros SCSCs */
+.glass-header { display: none; }
+.welcome-section,
+.quick-stats,
+.section-title,
+.bionic-grid,
+.bionic-card { /* replaced */ }
